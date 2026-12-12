@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+instance/
+data/messages.jsonl
+.pytest_cache/
+node_modules/
+.DS_Store
+# Optional local copies of Three.js / GSAP (run scripts/fetch_vendor.py). Remove this line to commit them.
+static/vendor/
