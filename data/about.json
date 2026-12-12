@@ -1,0 +1,159 @@
+{
+  "headline": "A mathematics student who likes to build things from first principles.",
+  "intro": [
+    "I'm a BS Mathematics student at Quaid-i-Azam University in Islamabad, expected to graduate in June 2027. My work sits where mathematics meets computation: numerical methods, optimization and statistical inference, applied to machine learning and data problems.",
+    "Most of my projects are built without machine learning frameworks, so I can see exactly what each method does and check that it is correct."
+  ],
+  "statement": [
+    "I like understanding things all the way down. When I study a machine learning method, calling a library isn't enough for me. I want to derive the gradients, write them by hand and check them numerically until they agree. That habit comes from mathematics, where a result isn't finished until you know why it's true.",
+    "My work so far sits where mathematics meets computation: a neural network built from the chain rule up, regression solved two different ways, matrix factorisation for compression, a climate and yield study of Punjab's wheat districts, and a simulator for deciding where a mobile task should run. I report what each one showed, including where the evidence is thin.",
+    "I'm now looking toward graduate study in data science and machine learning, where I can keep asking how and why methods work, and apply that understanding to real problems."
+  ],
+  "facts": [
+    {
+      "label": "Based in",
+      "value": "Islamabad, Pakistan"
+    },
+    {
+      "label": "Studying",
+      "value": "BS Mathematics"
+    },
+    {
+      "label": "Expected graduation",
+      "value": "June 2027"
+    },
+    {
+      "label": "Focus",
+      "value": "Computational mathematics and machine learning"
+    }
+  ],
+  "education": {
+    "institution": "Quaid-i-Azam University",
+    "location": "Islamabad, Pakistan",
+    "degree": "Bachelor of Science (BS) in Mathematics",
+    "expected": "June 2027",
+    "note": "Machine Learning (Semester 7) is in progress."
+  },
+  "coursework": [
+    {
+      "group": "Machine learning and statistics",
+      "items": [
+        "Machine Learning (in progress)",
+        "Probability and Statistics",
+        "Applied Statistical Modeling",
+        "Statistics"
+      ]
+    },
+    {
+      "group": "Numerical computing",
+      "items": [
+        "Numerical Analysis",
+        "Numerical Methods",
+        "Software Tools for Mathematics (MATLAB & LaTeX)",
+        "Applications of ICT"
+      ]
+    },
+    {
+      "group": "Calculus and analysis",
+      "items": [
+        "Calculus I & II",
+        "Multivariate Calculus",
+        "Real Analysis I & II",
+        "Measure and Integration",
+        "Functional Analysis",
+        "Complex Analysis"
+      ]
+    },
+    {
+      "group": "Linear and abstract algebra",
+      "items": [
+        "Linear Algebra",
+        "Group Theory I & II",
+        "Rings and Fields",
+        "Discrete Mathematics",
+        "Number Theory"
+      ]
+    },
+    {
+      "group": "Differential equations and geometry",
+      "items": [
+        "Ordinary Differential Equations",
+        "Partial Differential Equations",
+        "Differential Geometry I & II",
+        "Topology"
+      ]
+    },
+    {
+      "group": "Applied mechanics and professional",
+      "items": [
+        "Analytical Mechanics",
+        "Fluid Mechanics",
+        "Entrepreneurship",
+        "Civics and Community Management"
+      ]
+    }
+  ],
+  "interests": [
+    "Statistical Learning Theory",
+    "Numerical Optimization for AI",
+    "Data Matrix Feature Compression",
+    "Smart Hardware Automation Mechanics",
+    "Computational Mathematics Research"
+  ],
+  "experience": [
+    {
+      "title": "Student Orientation Speaker & Academic Guide",
+      "place": "IMCG F6/2",
+      "when": "2024",
+      "points": [
+        "Selected by the university administration to deliver the welcome address and key structural presentation to incoming undergraduate students.",
+        "Guided incoming batches on navigating computational science tracks, resource utilization and academic planning."
+      ]
+    },
+    {
+      "title": "Community Outreach Volunteer",
+      "place": "College Civic Engagement Program",
+      "when": "",
+      "points": [
+        "Coordinated local communications and logistics for a regional social awareness and community management campaign.",
+        "Analyzed field deployment metrics to maximize public information reach and volunteer scheduling."
+      ]
+    },
+    {
+      "title": "Charity Volunteer",
+      "place": "Charity Stall Fundraiser",
+      "when": "",
+      "points": [
+        "Ran sale stalls with a team of volunteers to raise money for charity.",
+        "Handed all the money raised to the college to buy new sweaters for people who could not afford them."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Open Science Essentials",
+      "issuer": "NASA",
+      "year": "Nov 2026",
+      "detail": "Certificate of Achievement for completing NASA's Open Science Essentials curriculum.",
+      "badge": "images/certificates/nasa-open-science-badge.png",
+      "image": "images/certificates/nasa-open-science-certificate.png"
+    },
+    {
+      "title": "PenTest Cyber Specialist Program",
+      "issuer": "NITSEP",
+      "year": "2026",
+      "detail": "Network security, system vulnerability diagnostics and scripting.",
+      "image": "images/certificates/nitsep-pentest-certificate.jpg"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Urdu",
+      "level": "Native"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "groups": [
+    { "id": "core", "label": "Core focus" },
+    { "id": "tools", "label": "Tools" },
+    { "id": "math", "label": "Mathematical methods" },
+    { "id": "beyond", "label": "Beyond code" }
+  ],
+  "nodes": [
+    {
+      "id": "python", "name": "Python", "group": "core", "x": 50, "y": 50,
+      "summary": "The language behind every technical project on this site.",
+      "evidence": [
+        "Used for all five technical projects: neural network, regression, SVD, wheat yield study and the offloading simulator.",
+        "Libraries named on my CV: NumPy and Matplotlib."
+      ],
+      "projects": ["deep-mlp-gradient-check", "predictive-modeling-inference", "svd-compression", "wheat-yield-punjab", "offloading-simulator"]
+    },
+    {
+      "id": "ml", "name": "Machine Learning", "group": "core", "x": 74, "y": 28,
+      "summary": "I learn a method by building it without frameworks first, then checking it against what it should do.",
+      "evidence": [
+        "A deep multi-layer perceptron (2 → 16 → 8 → 1) with hand-derived backpropagation.",
+        "A learned contextual bandit policy for deciding where mobile tasks run.",
+        "Machine Learning course (Semester 7) in progress."
+      ],
+      "projects": ["deep-mlp-gradient-check", "offloading-simulator"]
+    },
+    {
+      "id": "data-analysis", "name": "Data Analysis", "group": "core", "x": 24, "y": 28,
+      "summary": "Turning separate raw sources into one clean table a model can learn from.",
+      "evidence": [
+        "Built a district-level panel dataset covering 36 Punjab districts across harvest years 2008–2020.",
+        "Merged monthly NASA POWER weather with wheat production and area records from opendata.com.pk."
+      ],
+      "projects": ["wheat-yield-punjab"]
+    },
+    {
+      "id": "stats", "name": "Statistical Modelling", "group": "core", "x": 48, "y": 14,
+      "summary": "Fit the model, then ask which results deserve to be believed.",
+      "evidence": [
+        "Regression tables tracking standard errors, t-statistics, p-values and adjusted R².",
+        "Coursework: Probability and Statistics, Applied Statistical Modeling."
+      ],
+      "projects": ["predictive-modeling-inference"]
+    },
+    {
+      "id": "algorithms", "name": "Algorithms", "group": "core", "x": 76, "y": 66,
+      "summary": "Writing the procedure itself rather than calling it.",
+      "evidence": [
+        "Full-batch gradient descent with automated feature scaling.",
+        "Singular value decomposition built from AᵀA eigen-analysis.",
+        "Numerical gradient checking with central finite differences."
+      ],
+      "projects": ["predictive-modeling-inference", "svd-compression", "deep-mlp-gradient-check"]
+    },
+    {
+      "id": "dataviz", "name": "Data Visualization", "group": "core", "x": 22, "y": 68,
+      "summary": "Plots that make a result easy to check.",
+      "evidence": [
+        "Matplotlib is part of my toolkit (listed on my CV).",
+        "To be added: favourite plots from each project."
+      ],
+      "projects": []
+    },
+    {
+      "id": "jupyter", "name": "Jupyter Notebooks", "group": "tools", "x": 8, "y": 46,
+      "summary": "Where most of my experiments live.",
+      "evidence": [
+        "The wheat yield workflow runs in Jupyter and Anaconda, from data cleaning to model building."
+      ],
+      "projects": ["wheat-yield-punjab"]
+    },
+    {
+      "id": "matlab", "name": "MATLAB", "group": "tools", "x": 60, "y": 88,
+      "summary": "Numerical computing in MATLAB.",
+      "evidence": [
+        "MATLAB programming is listed on my CV.",
+        "Covered in the Software Tools for Mathematics course."
+      ],
+      "projects": []
+    },
+    {
+      "id": "latex", "name": "LaTeX", "group": "tools", "x": 38, "y": 90,
+      "summary": "Typesetting mathematics properly.",
+      "evidence": [
+        "LaTeX typesetting is listed on my CV.",
+        "Covered in the Software Tools for Mathematics course."
+      ],
+      "projects": []
+    },
+    {
+      "id": "numerical", "name": "Numerical Methods", "group": "math", "x": 88, "y": 84,
+      "summary": "Knowing how much error to expect from an approximation.",
+      "evidence": [
+        "Coursework: Numerical Analysis and Numerical Methods.",
+        "Applied in central finite-difference gradient checking."
+      ],
+      "projects": ["deep-mlp-gradient-check"]
+    },
+    {
+      "id": "optim", "name": "Optimization Calculus", "group": "math", "x": 91, "y": 42,
+      "summary": "The calculus of finding the best parameters.",
+      "evidence": [
+        "Chain-rule backpropagation and gradient descent, implemented by hand.",
+        "Research interest: numerical optimization for AI."
+      ],
+      "projects": ["deep-mlp-gradient-check", "predictive-modeling-inference"]
+    },
+    {
+      "id": "pentest", "name": "Penetration Testing", "group": "beyond", "x": 8, "y": 86,
+      "summary": "A security certification alongside the mathematics.",
+      "evidence": [
+        "PenTest Cyber Specialist Program, NITSEP (2026).",
+        "Covered network security, system vulnerability diagnostics and scripting."
+      ],
+      "projects": []
+    },
+    {
+      "id": "speaking", "name": "Public Speaking", "group": "beyond", "x": 8, "y": 12,
+      "summary": "Explaining technical ideas to a room.",
+      "evidence": [
+        "Delivered a welcome address and key presentation as a student orientation speaker (2024).",
+        "Presented the AirGuard concept to my class."
+      ],
+      "projects": ["airguard-concept"]
+    }
+  ],
+  "edges": [
+    ["python", "ml"], ["python", "data-analysis"], ["python", "algorithms"], ["python", "dataviz"],
+    ["python", "jupyter"], ["ml", "stats"], ["ml", "algorithms"], ["ml", "optim"],
+    ["data-analysis", "stats"], ["data-analysis", "dataviz"], ["algorithms", "numerical"],
+    ["optim", "numerical"], ["matlab", "numerical"], ["latex", "matlab"], ["pentest", "python"],
+    ["speaking", "pentest"]
+  ]
+}

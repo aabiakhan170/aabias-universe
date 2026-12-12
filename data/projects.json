@@ -1,0 +1,211 @@
+[
+  {
+    "slug": "offloading-simulator",
+    "number": "01",
+    "title": "Adaptive Computation Offloading Simulator",
+    "type": "Simulation",
+    "glyph": "orbit",
+    "status": "Completed",
+    "summary": "A Python simulator of a mobile, edge and cloud system, used to test whether a learned policy can beat hand-written offloading rules.",
+    "problem": "A mobile device has to decide, task by task, whether to compute locally, on a nearby edge server or in the cloud, while the network speed can drop suddenly. Fixed rules can fail exactly when conditions change.",
+    "objective": "Test whether a learned contextual bandit, which is never given the cost formula, can pick the right tier better than a hand-written threshold rule.",
+    "technologies": [
+      "Python",
+      "Jupyter",
+      "Contextual bandit",
+      "Linear regression"
+    ],
+    "methodology": [
+      "Model a three-tier system (mobile device, edge, cloud) running 5,000 tasks over a simulated mobile network with sudden drops.",
+      "Define cost as latency, energy and a deadline-miss penalty, with parameters taken from published studies.",
+      "Compare always-local, always-edge and always-cloud with a hand-written threshold rule, a cost-formula policy, an oracle and the learned contextual bandit.",
+      "Repeat over 10 random network and task draws, and over 11 settings of network speed, energy weight and edge CPU speed.",
+      "Test a linear-regression bandwidth predictor, including with a noisy signal."
+    ],
+    "implementation": [
+      "Python simulator with the three tiers, task generator and a network model that includes sudden bandwidth drops.",
+      "Seven policies behind one interface, so each can be scored on the same tasks.",
+      "A bandit that sees context only and learns which tier to pick from observed cost."
+    ],
+    "results": [
+      "The learned policy cut cost by 26.5% against the threshold rule.",
+      "Averaged over 10 random draws, the cut was 23.3% (range 20.0% to 27.9%).",
+      "The gain held in all 11 settings tested for network speed, energy weight and edge CPU speed.",
+      "The bandwidth predictor helped by at most 3.4%, and by under 1% with a noisy signal."
+    ],
+    "challenges": [
+      "Results come from simulation only. Nothing has been measured on real devices, and the cost parameters come from published studies rather than my own hardware.",
+      "The bandwidth predictor's benefit was small, so it is not the main source of the gain.",
+      "To be added: what I would do differently, in my own words."
+    ],
+    "repo": "https://github.com/aabiakhan170/offloading-simulation",
+    "repo_note": ""
+  },
+  {
+    "slug": "deep-mlp-gradient-check",
+    "number": "02",
+    "title": "Deep Multi-Layer Perceptron & Gradient Verification",
+    "type": "Machine learning",
+    "glyph": "network",
+    "status": "Completed",
+    "summary": "A neural network written without frameworks, with every gradient derived by hand and then verified numerically.",
+    "problem": "Neural networks are usually trained through libraries that hide the calculus. The aim here was to map a nonlinear, interleaved coordinate dataset with a network where every gradient is derived and coded by hand, and then to prove those gradients are correct.",
+    "objective": "Build a 2 → 16 → 8 → 1 network in Python, implement backpropagation from the chain rule, and verify the gradients with central finite differences to a relative error below 10⁻⁶.",
+    "technologies": [
+      "Python",
+      "NumPy",
+      "Jupyter"
+    ],
+    "methodology": [
+      "Forward pass through a 2 → 16 → 8 → 1 architecture.",
+      "Analytical backpropagation using the calculus chain rule to update the weight matrices.",
+      "Numerical gradient check: (J(w+h) − J(w−h)) / 2h compared with the analytical gradient."
+    ],
+    "implementation": [
+      "No machine learning libraries: matrices and updates are written by hand.",
+      "A separate gradient-checking routine perturbs each weight by ±h and compares the result with backpropagation, using a relative-error limit of 10⁻⁶."
+    ],
+    "results": [
+      "The gradient check is built to a pass threshold of relative error below 10⁻⁶.",
+      "To be added: final loss and accuracy, the decision-boundary plot and the measured gradient-check error."
+    ],
+    "challenges": [
+      "To be added: what was hardest (indexing, shapes, choice of h) and what I learned."
+    ],
+    "repo": "https://github.com/aabiakhan170/neural-network-backpropagation",
+    "repo_note": ""
+  },
+  {
+    "slug": "predictive-modeling-inference",
+    "number": "03",
+    "title": "High-Dimensional Predictive Modelling & Statistical Inference",
+    "type": "Statistics",
+    "glyph": "regression",
+    "status": "Completed",
+    "summary": "Multiple linear regression solved two ways, with full inference tables to show which features matter.",
+    "problem": "A fitted line is not enough. To use a regression honestly you need to know how uncertain each coefficient is and which features are really contributing.",
+    "objective": "Solve multiple linear regression analytically and iteratively, then derive the statistics needed to judge feature significance.",
+    "technologies": [
+      "Python",
+      "NumPy",
+      "Jupyter"
+    ],
+    "methodology": [
+      "Analytical solution through the Normal Equation: β = (XᵀX)⁻¹ Xᵀy.",
+      "A second pipeline using full-batch gradient descent with automated vector scaling.",
+      "Inference tables: standard errors, t-statistics, p-values and adjusted R²."
+    ],
+    "implementation": [
+      "Both solvers are written from scratch so their answers can be compared on the same data.",
+      "The inference statistics are derived by hand rather than taken from a statistics package."
+    ],
+    "results": [
+      "To be added: the dataset used, the coefficient table, and how closely the two solvers agree."
+    ],
+    "challenges": [
+      "To be added: numerical issues met with XᵀX, and how scaling affected gradient descent."
+    ],
+    "repo": "https://github.com/aabiakhan170/predictive-statistical-inference",
+    "repo_note": ""
+  },
+  {
+    "slug": "svd-compression",
+    "number": "04",
+    "title": "Matrix Dimensionality Reduction via Custom SVD",
+    "type": "Linear algebra",
+    "glyph": "matrix",
+    "status": "Completed",
+    "summary": "A singular value decomposition built from scratch and used to compress images with low-rank reconstructions.",
+    "problem": "An image is a large matrix, and much of it is redundant. The question is how much can be dropped before the picture visibly degrades.",
+    "objective": "Build the decomposition A = UΣVᵀ without a library routine and use it for low-rank reconstructions that cut storage.",
+    "technologies": [
+      "Python",
+      "NumPy",
+      "Matplotlib",
+      "Anaconda"
+    ],
+    "methodology": [
+      "Compute the covariance matrix AᵀA and isolate its eigenvalues to rank the variance in each direction.",
+      "Keep only the strongest components and reconstruct the image from them."
+    ],
+    "implementation": [
+      "A raw matrix decomposition program that evaluates image arrays directly.",
+      "Low-rank reconstructions that drop trivial dimensions to reduce memory storage."
+    ],
+    "results": [
+      "Low-rank reconstructions drop trivial data dimensions and reduce the memory needed to store the image.",
+      "To be added: compression ratios, reconstruction error and before-and-after images.",
+      "You can try the same idea in the SVD demo on the Mathora page (it uses a synthetic image, not this project's data)."
+    ],
+    "challenges": [
+      "To be added: what was hard about computing the decomposition by hand."
+    ],
+    "repo": "https://github.com/aabiakhan170/svd-matrix-compression",
+    "repo_note": ""
+  },
+  {
+    "slug": "wheat-yield-punjab",
+    "number": "05",
+    "title": "District-Level Wheat Yield Prediction for Punjab",
+    "type": "Data analysis",
+    "glyph": "field",
+    "status": "Completed",
+    "summary": "A district-by-year panel dataset linking Punjab's wheat output to monthly climate conditions.",
+    "problem": "Wheat output varies across districts and years. How do climate conditions relate to that variation?",
+    "objective": "Build a clean district-level panel dataset and a full prediction workflow in Python.",
+    "technologies": [
+      "Python",
+      "Jupyter",
+      "Anaconda",
+      "NASA POWER",
+      "opendata.com.pk"
+    ],
+    "methodology": [
+      "Build a panel of 36 Punjab districts across harvest years 2008–2020 from wheat production and area records (opendata.com.pk).",
+      "Merge monthly weather variables from NASA POWER with the yield data."
+    ],
+    "implementation": [
+      "The full workflow runs in Jupyter and Anaconda, from data cleaning through model building."
+    ],
+    "results": [
+      "Dataset: 36 districts, harvest years 2008–2020.",
+      "To be added: model type, error metric and which weather variables mattered most."
+    ],
+    "challenges": [
+      "To be added: data-cleaning problems, missing records and what they taught me."
+    ],
+    "repo": "https://github.com/aabiakhan170/punjab-wheat-yield-prediction",
+    "repo_note": ""
+  },
+  {
+    "slug": "airguard-concept",
+    "number": "06",
+    "title": "“AirGuard” Smartphone Protection Concept",
+    "type": "Concept",
+    "glyph": "shield",
+    "status": "Concept and pitch (no prototype built)",
+    "summary": "An academic pitch for a phone case with a micro-airbag that deploys when the phone is falling.",
+    "problem": "Phones are damaged when they hit the ground. Could a case sense the fall early enough to cushion the impact?",
+    "objective": "Propose and present the idea for the University Entrepreneurship module.",
+    "technologies": [
+      "Concept design",
+      "Gyroscope",
+      "Accelerometer"
+    ],
+    "methodology": [
+      "Proposed using a gyroscope and accelerometer to detect free-fall and trigger the airbag before impact (an idea only, not tested)."
+    ],
+    "implementation": [
+      "Designed the product packaging and presented the concept to the class.",
+      "This was a concept and pitch project. No working prototype was built."
+    ],
+    "results": [
+      "Presented to the class as part of the Entrepreneurship module. There is no prototype and no test data."
+    ],
+    "challenges": [
+      "To be added: feedback from the class and what I would test first."
+    ],
+    "repo": "",
+    "repo_note": "Concept only: there is no code repository for this project."
+  }
+]

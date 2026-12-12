@@ -1,0 +1,56 @@
+[
+  {
+    "key": "earth",
+    "number": "01",
+    "name": "EARTH",
+    "label": "About Me",
+    "endpoint": "about",
+    "blurb": "Who I am, where I study and what I'm curious about.",
+    "accent": "#A8BCA8"
+  },
+  {
+    "key": "mathora",
+    "number": "02",
+    "name": "MATHORA",
+    "label": "Mathematics",
+    "endpoint": "mathematics",
+    "blurb": "Linear algebra, calculus, optimization and demos you can play with.",
+    "accent": "#24765B"
+  },
+  {
+    "key": "neuron",
+    "number": "03",
+    "name": "NEURON",
+    "label": "Machine Learning & Python",
+    "endpoint": "machine_learning",
+    "blurb": "A constellation of skills, each tied to work I've actually done.",
+    "accent": "#C5C8D0"
+  },
+  {
+    "key": "observatory",
+    "number": "04",
+    "name": "THE OBSERVATORY",
+    "label": "Research",
+    "endpoint": "research",
+    "blurb": "Research interests, a proposal in progress and the experiments behind it.",
+    "accent": "#A8BCA8"
+  },
+  {
+    "key": "orbit",
+    "number": "05",
+    "name": "ORBIT",
+    "label": "Projects",
+    "endpoint": "projects",
+    "blurb": "Case studies of models and simulations built from scratch.",
+    "accent": "#24765B"
+  },
+  {
+    "key": "signal",
+    "number": "06",
+    "name": "THE SIGNAL",
+    "label": "Contact",
+    "endpoint": "contact",
+    "blurb": "Say hello, ask a question or propose a collaboration.",
+    "accent": "#F0F0E8"
+  }
+]

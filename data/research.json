@@ -1,0 +1,161 @@
+{
+  "interests": [
+    { "title": "Statistical Learning Theory", "text": "Why models generalise, and what the statistics behind a fit really say." },
+    { "title": "Numerical Optimization for AI", "text": "Gradient descent, backpropagation and checking them numerically." },
+    { "title": "Data Matrix Feature Compression", "text": "Low-rank structure and SVD for keeping what matters in a matrix." },
+    { "title": "Smart Hardware Automation Mechanics", "text": "Sensors that trigger a physical response, as in the AirGuard concept." },
+    { "title": "Computational Mathematics Research", "text": "Numerical methods and models that can be checked." }
+  ],
+  "questions": [
+    { "text": "Can a learned policy choose between local, edge and cloud execution better than a hand-written threshold rule, without being given the cost formula?", "status": "Tested in simulation" },
+    { "text": "Does a bandwidth predictor add value on top of that policy, and how quickly does the value disappear as the signal gets noisy?", "status": "Tested in simulation" },
+    { "text": "Can the approach extend to deep reinforcement learning with calibrated bandwidth forecasts and deadline guarantees?", "status": "Open" },
+    { "text": "How do monthly climate conditions relate to wheat output across Punjab's districts?", "status": "Exploratory" }
+  ],
+  "methodologies": [
+    "Simulation-based evaluation with parameters from published studies",
+    "Baselines, an oracle and a learned policy compared on identical tasks",
+    "Sensitivity checks across 11 settings and 10 random draws",
+    "Panel data analysis across districts and years",
+    "Analytical and iterative solvers cross-checked against each other",
+    "Numerical gradient verification with central differences"
+  ],
+  "dashboard": {
+    "title": "Offloading simulator at a glance",
+    "metrics": [
+      { "label": "Tasks simulated", "value": "5,000", "count": 5000 },
+      { "label": "Policies compared", "value": "7", "count": 7 },
+      { "label": "Settings tested", "value": "11", "count": 11 },
+      { "label": "Random draws", "value": "10", "count": 10 }
+    ],
+    "scale_max": 30,
+    "bars": [
+      { "label": "Learned policy vs threshold rule (main run)", "value": 26.5, "text": "26.5%" },
+      { "label": "Average over 10 random draws", "value": 23.3, "text": "23.3%", "range": [20.0, 27.9] },
+      { "label": "Bandwidth predictor, best case", "value": 3.4, "text": "up to 3.4%" },
+      { "label": "Bandwidth predictor, noisy signal", "value": 1.0, "text": "under 1%" }
+    ],
+    "caption": "Reduction in cost compared with the threshold rule. These are simulation results, not measurements on real devices."
+  },
+  "studies": [
+    {
+      "slug": "adaptive-offloading",
+      "title": "Adaptive computation offloading in edge-cloud systems",
+      "status": "Proposal in development · simulator complete",
+      "tags": ["Edge computing", "Contextual bandit", "Simulation"],
+      "summary": "Where should a mobile task run when network speed can collapse without warning? A simulator tests whether a learned policy can beat hand-written rules.",
+      "sections": [
+        {
+          "title": "Research questions",
+          "kind": "list",
+          "items": [
+            "Can a learned policy choose between local, edge and cloud execution better than a hand-written threshold rule, without being given the cost formula?",
+            "Does a bandwidth predictor add value, and how quickly does that value fade with noise?",
+            "Open: can the approach extend to deep reinforcement learning with calibrated bandwidth forecasts and deadline guarantees?"
+          ]
+        },
+        {
+          "title": "Motivation",
+          "kind": "text",
+          "body": "A poor offloading choice costs time and battery. Mobile networks can drop suddenly, so a fixed rule can fail at exactly the moment a decision matters most."
+        },
+        {
+          "title": "Methodology",
+          "kind": "list",
+          "items": [
+            "A three-tier simulator (mobile device, edge, cloud) running 5,000 tasks over a network with sudden drops.",
+            "Cost combines latency, energy and a deadline-miss penalty, with parameters taken from published studies.",
+            "Seven policies compared on the same tasks: always-local, always-edge, always-cloud, a threshold rule, a cost-formula policy, an oracle and a learned contextual bandit."
+          ]
+        },
+        {
+          "title": "Experiments",
+          "kind": "list",
+          "items": [
+            "Main comparison against the threshold rule.",
+            "10 random network and task draws.",
+            "11 settings varying network speed, energy weight and edge CPU speed.",
+            "A linear-regression bandwidth predictor, with and without a noisy signal."
+          ]
+        },
+        {
+          "title": "Results",
+          "kind": "list",
+          "items": [
+            "Cost cut by 26.5% against the threshold rule in the main run.",
+            "Average cut of 23.3% over 10 random draws (range 20.0% to 27.9%).",
+            "The gain held in all 11 settings.",
+            "The bandwidth predictor helped by at most 3.4%, and by under 1% with a noisy signal."
+          ]
+        },
+        {
+          "title": "Limitations",
+          "kind": "list",
+          "items": [
+            "Everything comes from simulation. Nothing has been tested on real devices.",
+            "Cost parameters come from published studies, not from my own measurements."
+          ]
+        },
+        {
+          "title": "Future directions",
+          "kind": "list",
+          "items": [
+            "Deep reinforcement learning for the offloading decision.",
+            "Calibrated bandwidth forecasts, so the policy knows how much to trust a prediction.",
+            "Deadline guarantees rather than only average cost.",
+            "Testing beyond simulation, since that is the main limitation of the current results."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wheat-climate-punjab",
+      "title": "Climate and wheat yield across Punjab's districts",
+      "status": "Exploratory project",
+      "tags": ["Panel data", "Climate", "Prediction"],
+      "summary": "A district-by-year dataset connecting monthly weather to wheat output across Punjab.",
+      "sections": [
+        {
+          "title": "Research question",
+          "kind": "text",
+          "body": "How do monthly climate conditions relate to wheat output across Punjab's districts?"
+        },
+        {
+          "title": "Data",
+          "kind": "list",
+          "items": [
+            "Wheat production and area records from opendata.com.pk.",
+            "Monthly weather variables from NASA POWER.",
+            "36 districts across harvest years 2008–2020."
+          ]
+        },
+        {
+          "title": "Methodology",
+          "kind": "list",
+          "items": [
+            "Build the district-level panel and merge in the weather variables.",
+            "Develop the prediction workflow in Python, from data cleaning through model building."
+          ]
+        },
+        {
+          "title": "Results",
+          "kind": "list",
+          "items": ["To be added: model performance and which climate variables mattered most."]
+        },
+        {
+          "title": "Limitations and next steps",
+          "kind": "list",
+          "items": ["To be added."]
+        }
+      ]
+    }
+  ],
+  "publications": [],
+  "publications_note": "No publications yet. When there are real ones, they will be listed here with links.",
+  "future": [
+    "Deep reinforcement learning for offloading, with calibrated bandwidth forecasts and deadline guarantees.",
+    "Validating simulator findings beyond simulation.",
+    "Low-rank and compression methods for data matrices.",
+    "Numerical optimization methods for training AI models."
+  ]
+}

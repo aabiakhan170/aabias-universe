@@ -1,0 +1,52 @@
+[
+  {
+    "id": "linear-algebra",
+    "title": "Linear Algebra",
+    "blurb": "Matrices as machines that stretch, rotate and compress space. The singular value decomposition shows which directions carry the information.",
+    "coursework": ["Linear Algebra", "Group Theory I & II", "Rings and Fields"],
+    "used_in": ["SVD image compression (A = UΣVᵀ)", "Normal equation in the regression project"],
+    "demo": "svd"
+  },
+  {
+    "id": "probability-statistics",
+    "title": "Probability and Statistics",
+    "blurb": "Separating signal from noise: fitting a model, then asking whether each coefficient deserves to be believed.",
+    "coursework": ["Probability and Statistics", "Applied Statistical Modeling", "Statistics"],
+    "used_in": ["Regression tables with standard errors, t-statistics, p-values and adjusted R²", "Punjab wheat yield panel"],
+    "demo": "ols"
+  },
+  {
+    "id": "calculus",
+    "title": "Calculus",
+    "blurb": "The chain rule is the engine of backpropagation: small changes flowing backward through every layer.",
+    "coursework": ["Calculus I & II", "Multivariate Calculus", "Real Analysis I & II"],
+    "used_in": ["Hand-derived backpropagation for a 2 → 16 → 8 → 1 network"],
+    "demo": null,
+    "see_also": "numerical-analysis"
+  },
+  {
+    "id": "numerical-analysis",
+    "title": "Numerical Analysis",
+    "blurb": "Computers approximate. Knowing how much error to expect, and where it comes from, is what makes a result trustworthy.",
+    "coursework": ["Numerical Analysis", "Numerical Methods", "Software Tools for Mathematics (MATLAB & LaTeX)"],
+    "used_in": ["Central finite-difference gradient checking, (J(w+h) − J(w−h)) / 2h"],
+    "demo": "cd"
+  },
+  {
+    "id": "optimization",
+    "title": "Optimization",
+    "blurb": "Finding the lowest point of a landscape you can only feel one step at a time. Step size decides whether you arrive or fly off.",
+    "coursework": [],
+    "used_in": ["Full-batch gradient descent with feature scaling", "Training the neural network", "Research interest: numerical optimization for AI"],
+    "demo": "gd"
+  },
+  {
+    "id": "mathematical-modelling",
+    "title": "Mathematical Modelling",
+    "blurb": "Turning a messy real situation into equations you can test. The model is only useful if you also know where it stops being true.",
+    "coursework": ["Applied Statistical Modeling", "Ordinary and Partial Differential Equations", "Analytical Mechanics", "Fluid Mechanics"],
+    "used_in": ["Offloading simulator cost model: latency, energy and a deadline-miss penalty", "Climate and wheat yield study"],
+    "demo": null,
+    "see_also_page": "research"
+  }
+]
