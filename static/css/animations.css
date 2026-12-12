@@ -1,0 +1,151 @@
+/* ==========================================================================
+   animations.css: keyframes, reveal, satellite, loader, tilt, bars
+   ========================================================================== */
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 35%, transparent); } 50% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes spin-once { to { transform: rotate(360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.2); } 70% { transform: scale(1.35); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(0.5em); } to { opacity: 1; transform: none; } }
+@keyframes sat-drift {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  25% { transform: translate(-10px, -16px) rotate(3deg); }
+  50% { transform: translate(6px, -4px) rotate(-2deg); }
+  75% { transform: translate(-6px, 14px) rotate(4deg); }
+  100% { transform: translate(0, 0) rotate(-4deg); }
+}
+
+/* ---------- Scroll reveal (only when JS enabled it) ---------- */
+html.reveal-on [data-reveal] {
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+html.reveal-on [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(18px); }
+html.reveal-on .topic-grid > :nth-child(2n), html.reveal-on .project-grid > :nth-child(3n + 2) { transition-delay: 0.08s; }
+html.reveal-on .project-grid > :nth-child(3n) { transition-delay: 0.16s; }
+
+
+/* ---------- Hero letters ---------- */
+html.has-3d .hero.is-ready .hero-name .ch { opacity: 0; animation: rise 0.9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 45ms); }
+html.has-3d .hero.is-ready .hero-kicker { animation: rise 0.8s var(--ease) both; }
+html.has-3d .hero.is-ready .hero-tagline { animation: rise 0.9s var(--ease) 0.6s both; }
+html.has-3d .hero.is-ready .btn-explore { animation: rise 0.9s var(--ease) 0.85s both; }
+html.has-3d .hero.is-ready .hero-hint { animation: rise 0.9s var(--ease) 1.1s both; }
+
+/* ---------- Satellite helper ---------- */
+.sat {
+  position: fixed;
+  right: 14px;
+  top: 42%;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  animation: sat-drift 22s ease-in-out infinite;
+}
+.sat.is-talking { animation-play-state: paused; }
+.sat-body {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 64px; height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  opacity: 0.8;
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+}
+.sat-body:hover { opacity: 1; transform: scale(1.08); }
+.sat-fill { fill: color-mix(in srgb, var(--accent) 18%, transparent); }
+.sat-dot { fill: var(--accent); stroke: none; animation: twinkle 2s ease-in-out infinite; }
+.sat.is-spin .sat-body { animation: spin-once 1s var(--ease); }
+.sat-bubble {
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 50%;
+  width: max-content;
+  max-width: 240px;
+  margin: 0;
+  padding: 10px 14px;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  background: var(--glass-solid);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  box-shadow: var(--shadow);
+  animation: rise 0.4s var(--ease);
+}
+.sat-bubble::after {
+  content: '';
+  position: absolute;
+  right: -5px; top: 50%;
+  width: 8px; height: 8px;
+  margin-top: -4px;
+  background: var(--glass-solid);
+  border-top: 1px solid var(--line-strong);
+  border-right: 1px solid var(--line-strong);
+  transform: rotate(45deg);
+}
+
+/* ---------- Easter egg overlay ---------- */
+.euler-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  display: grid;
+  place-items: center;
+  background: var(--scrim);
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 9vw, 6rem);
+  font-style: italic;
+  pointer-events: none;
+  animation: rise 0.5s var(--ease);
+}
+
+/* ---------- Tilt cards ---------- */
+.tilt { position: relative; transform-style: preserve-3d; transition: transform 0.35s var(--ease), border-color 0.3s; }
+.tilt.is-tilting { transition: transform 0.08s linear, border-color 0.3s; will-change: transform; }
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+  transition: opacity 0.3s;
+}
+.tilt.is-tilting::after { opacity: 1; }
+
+/* ---------- Research dashboard bars ---------- */
+.bar-fill { width: 0; transition: width 1.1s var(--ease); }
+.bar-row.is-in .bar-fill, html:not(.reveal-on) .bar-fill { width: var(--w); }
+
+/* ---------- Constellation ---------- */
+.skill-node .dot { animation: float 6s ease-in-out infinite; }
+.skill-node:nth-child(2n) .dot { animation-duration: 7.5s; animation-delay: -2s; }
+.skill-node:nth-child(3n) .dot { animation-duration: 8.5s; animation-delay: -4s; }
+.skill-node[aria-pressed='true'] .dot { animation: pulse 2s ease-in-out infinite; }
+
+/* ---------- Form ---------- */
+#contact-submit.is-loading::after {
+  content: '';
+  width: 14px; height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Case overlay ---------- */
+.case-overlay { opacity: 0; transition: opacity 0.3s var(--ease); }
+.case-overlay.is-open { opacity: 1; }
+.case-overlay .case-dialog { transform: translateY(16px); transition: transform 0.4s var(--ease); }
+.case-overlay.is-open .case-dialog { transform: none; }
