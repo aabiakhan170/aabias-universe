@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% from "_macros.html" import planet_hero %}
+{% block title %}Mathematics · Aabia Khan{% endblock %}
+{% block description %}Linear algebra, probability and statistics, calculus, numerical analysis, optimization and modelling, with interactive demos you can try in the browser.{% endblock %}
+
+{% block content %}
+{{ planet_hero(planet, "Mathematics", "The mathematics under the machine learning: six areas, what I've studied in each, and where I've used it. Four of them have a demo you can play with.") }}
+
+<section class="section container" aria-labelledby="topics-h">
+  <h2 class="sr-only" id="topics-h">Areas of mathematics</h2>
+  <div class="topic-grid">
+    {% for t in topics %}
+    <article class="topic-card glass" id="topic-{{ t.id }}" data-reveal>
+      <h3 class="h3">{{ t.title }}</h3>
+      <p>{{ t.blurb }}</p>
+      {% if t.coursework %}
+      <p class="mini-label">Coursework</p>
+      <ul class="chips">{% for c in t.coursework %}<li>{{ c }}</li>{% endfor %}</ul>
+      {% endif %}
+      <p class="mini-label">Where I've used it</p>
+      <ul class="plain-list">{% for u in t.used_in %}<li>{{ u }}</li>{% endfor %}</ul>
+      {% if t.demo %}
+      <p><a class="link" href="#demo-{{ t.demo }}">Try the demo ↓</a></p>
+      {% elif t.see_also %}
+      <p><a class="link" href="#demo-cd">See the numerical demo ↓</a></p>
+      {% elif t.see_also_page %}
+      <p><a class="link" href="{{ url_for('research') }}">See it in the Observatory →</a></p>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="lab-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">The lab</p>
+    <h2 class="h2" id="lab-h">Four things to try</h2>
+    <p class="muted">Everything here runs in your browser. The data is synthetic or generated on the spot, and the demos are for building intuition, not results from my projects.</p>
+  </header>
+
+  <section class="demo glass" id="demo-svd" aria-labelledby="svd-title" data-reveal>
+    <header>
+      <p class="eyebrow">Linear algebra</p>
+      <h3 class="h3" id="svd-title">SVD: how much of a picture is really there?</h3>
+      <p>An image is a matrix. The singular value decomposition, A = UΣVᵀ, ranks its directions by importance. Keep only the top k and see what survives.</p>
+    </header>
+    <div class="demo-body svd-body">
+      <figure>
+        <canvas id="svd-orig" class="pixel-canvas" width="32" height="32" role="img" aria-label="Original 32 by 32 grayscale image"></canvas>
+        <figcaption>Original, 32 × 32</figcaption>
+      </figure>
+      <figure>
+        <canvas id="svd-recon" class="pixel-canvas" width="32" height="32" role="img" aria-label="Image rebuilt from the top k singular values"></canvas>
+        <figcaption id="svd-cap">Rebuilt with rank 6</figcaption>
+      </figure>
+      <div class="demo-side">
+        <label for="svd-k">Rank k: <output id="svd-k-out" for="svd-k">6</output></label>
+        <input type="range" id="svd-k" min="1" max="32" value="6">
+        <canvas id="svd-spectrum" class="chart-canvas" width="420" height="130" role="img" aria-label="Bar chart of singular values, largest first"></canvas>
+        <p class="readout" id="svd-readout" aria-live="polite"></p>
+        <div class="demo-actions">
+          <label class="btn btn-ghost btn-sm file-btn">Try your own picture<input type="file" id="svd-upload" accept="image/*"></label>
+          <button class="btn btn-ghost btn-sm" type="button" id="svd-reset">Use the sample</button>
+        </div>
+        <p class="fine">Your picture stays in your browser. Nothing is uploaded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo glass" id="demo-ols" aria-labelledby="ols-title" data-reveal>
+    <header>
+      <p class="eyebrow">Probability and statistics</p>
+      <h3 class="h3" id="ols-title">Least squares: drag the data, watch the line</h3>
+      <p>The best-fit line comes straight from the normal equation, β = (XᵀX)⁻¹Xᵀy. Drag a point, click empty space to add one, or add an outlier to see how much one point can pull the fit.</p>
+    </header>
+    <div class="demo-body demo-stack">
+      <canvas id="ols-canvas" class="chart-canvas interactive" width="560" height="340" role="img" aria-label="Scatter plot with a least-squares line. Points can be dragged."></canvas>
+      <div class="demo-side">
+        <p class="readout" id="ols-readout" aria-live="polite"></p>
+        <div class="demo-actions">
+          <button class="btn btn-ghost btn-sm" type="button" id="ols-add">Add a point</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ols-outlier">Add an outlier</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ols-remove">Remove last</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ols-reset">Reset</button>
+        </div>
+        <p class="fine">The starting points are synthetic.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo glass" id="demo-gd" aria-labelledby="gd-title" data-reveal>
+    <header>
+      <p class="eyebrow">Optimization</p>
+      <h3 class="h3" id="gd-title">Gradient descent: the step size decides everything</h3>
+      <p>Each step moves downhill by the learning rate times the gradient. Too small and it crawls, too large and it overshoots and blows up. Click the map to choose a new starting point.</p>
+    </header>
+    <div class="demo-body demo-stack">
+      <canvas id="gd-canvas" class="chart-canvas interactive" width="560" height="340" role="img" aria-label="Heat map of a loss surface with the path gradient descent takes"></canvas>
+      <div class="demo-side">
+        <div class="controls-row">
+          <label for="gd-surface">Surface</label>
+          <select id="gd-surface">
+            <option value="bowl">Stretched bowl</option>
+            <option value="banana">Curved valley</option>
+          </select>
+        </div>
+        <label for="gd-lr">Learning rate: <output id="gd-lr-out" for="gd-lr">0.10</output></label>
+        <input type="range" id="gd-lr" min="-3" max="-0.4" step="0.01" value="-1">
+        <p class="readout" id="gd-readout" aria-live="polite"></p>
+        <div class="demo-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="gd-run">Run again</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="gd-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo glass" id="demo-cd" aria-labelledby="cd-title" data-reveal>
+    <header>
+      <p class="eyebrow">Numerical analysis and calculus</p>
+      <h3 class="h3" id="cd-title">Central differences: too big, too small</h3>
+      <p>To check a derivative numerically you compute (f(x+h) − f(x−h)) / 2h. A large h gives approximation error. A tiny h lets rounding error take over. The best h sits in between. This is the idea behind the gradient check in my neural network project.</p>
+    </header>
+    <div class="demo-body demo-stack">
+      <canvas id="cd-canvas" class="chart-canvas" width="560" height="300" role="img" aria-label="Log-log chart of derivative error against step size h"></canvas>
+      <div class="demo-side">
+        <div class="controls-row">
+          <label for="cd-fn">Function, at x = 1</label>
+          <select id="cd-fn">
+            <option value="sin">sin(x)</option>
+            <option value="exp">eˣ</option>
+          </select>
+        </div>
+        <label for="cd-exp">Step size h = 10<sup>−<output id="cd-exp-out" for="cd-exp">6</output></sup></label>
+        <input type="range" id="cd-exp" min="1" max="13" step="1" value="6">
+        <p class="readout" id="cd-readout" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo glass" id="demo-fourier" aria-labelledby="ft-title" data-reveal>
+    <header>
+      <p class="eyebrow">Fourier analysis</p>
+      <h3 class="h3" id="ft-title">Draw anything, rebuilt from spinning circles</h3>
+      <p>Draw a closed shape on the canvas. I resample it to 128 points, take the discrete Fourier transform, and replay it as a chain of rotating circles. Use fewer circles and the shape blurs. Add more and the corners come back.</p>
+    </header>
+    <div class="demo-body demo-stack">
+      <canvas id="ft-canvas" class="chart-canvas interactive" width="560" height="380" role="img" aria-label="Canvas where you draw a shape that is redrawn by rotating circles"></canvas>
+      <div class="demo-side">
+        <label for="ft-count">Circles used: <output id="ft-count-out" for="ft-count">40</output></label>
+        <input type="range" id="ft-count" min="1" max="128" step="1" value="40">
+        <p class="readout" id="ft-readout" aria-live="off"></p>
+        <div class="demo-actions"><button class="btn btn-ghost btn-sm" type="button" id="ft-heart">Show the heart</button></div>
+        <p class="fine">Press on the canvas and draw. Lift to see it rebuilt.</p>
+      </div>
+    </div>
+  </section>
+</section>
+{% endblock %}

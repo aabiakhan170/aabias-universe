@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ case.title }} · Aabia Khan{% endblock %}
+{% block description %}{{ case.summary }}{% endblock %}
+
+{% block content %}
+<article class="case container">
+  <a class="back-link" href="{{ case.back_url }}">← {{ case.back_label }}</a>
+  <header class="case-head" data-reveal>
+    <p class="eyebrow">{{ case.kicker }}</p>
+    <h1 class="page-title case-title">{{ case.title }}</h1>
+    <p><span class="status{% if 'Concept' in case.status %} status--concept{% endif %}">{{ case.status }}</span></p>
+    <p class="lede">{{ case.summary }}</p>
+    {% if case.tags %}<ul class="chips">{% for t in case.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+
+  {% include "_case_body.html" %}
+
+  {% if case.prev or case.next %}
+  <nav class="case-nav" aria-label="More case studies">
+    {% if case.prev %}<a class="glass" href="{{ case.prev.url }}"><span class="mini-label">Previous</span><span>{{ case.prev.title }}</span></a>{% else %}<span></span>{% endif %}
+    {% if case.next %}<a class="glass case-nav-next" href="{{ case.next.url }}"><span class="mini-label">Next</span><span>{{ case.next.title }}</span></a>{% endif %}
+  </nav>
+  {% endif %}
+</article>
+{% endblock %}

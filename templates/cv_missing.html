@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}CV · {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="section container lost">
+  <p class="eyebrow">Curriculum vitae</p>
+  <h1 class="page-title">The CV file isn't uploaded yet.</h1>
+  <p class="lede">It's on its way. In the meantime you can email me and I'll send it directly.</p>
+  <p class="hero-actions">
+    <a class="btn btn-primary" href="mailto:{{ site.email }}?subject=CV request">Email me for the CV</a>
+    <a class="btn btn-ghost" href="{{ url_for('about') }}">Read the About page</a>
+  </p>
+</section>
+{% endblock %}

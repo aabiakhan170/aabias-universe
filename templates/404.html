@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if server_error %}Something broke{% else %}Lost in space{% endif %} · {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="section container lost">
+  <p class="eyebrow">{% if server_error %}Error 500{% else %}Error 404{% endif %}</p>
+  <h1 class="page-title">{% if server_error %}Something went wrong on my side.{% else %}This page drifted out of orbit.{% endif %}</h1>
+  <p class="lede">{% if server_error %}Please try again in a moment, or head back to the universe.{% else %}The link may be old or mistyped. Pick a planet to get back on course.{% endif %}</p>
+  <p><a class="btn btn-primary" href="{{ url_for('home') }}">Back to the universe</a></p>
+  <ol class="planet-grid">
+    {% for p in planets %}
+    <li><a class="planet-link glass" href="{{ p.url }}"><span class="pl-num">{{ p.number }}</span><span class="pl-name">{{ p.name }}</span><span class="pl-label">{{ p.label }}</span></a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}

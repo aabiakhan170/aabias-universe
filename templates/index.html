@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% from "_macros.html" import logo %}
+{% block title %}Aabia Khan · {{ site.name }}{% endblock %}
+{% block body_class %}is-universe{% endblock %}
+{% block head %}
+  <noscript><style>.loader{display:none!important}</style></noscript>
+{% endblock %}
+
+{% block content %}
+<section class="universe" id="universe" aria-label="Interactive solar system. Each planet is a section of the portfolio.">
+  <canvas class="universe-canvas" id="universe-canvas" aria-hidden="true"></canvas>
+  <div class="universe-labels" id="universe-labels" aria-hidden="true"></div>
+
+  <div class="planet-card glass" id="planet-card" hidden>
+    <p class="pc-num" id="pc-num"></p>
+    <p class="pc-name" id="pc-name"></p>
+    <p class="pc-label" id="pc-label"></p>
+    <p class="pc-blurb" id="pc-blurb"></p>
+    <button class="btn btn-primary btn-sm" type="button" id="pc-enter">Enter planet</button>
+    <p class="pc-hint" id="pc-hint">Click to enter</p>
+  </div>
+
+  <div class="hero" id="hero">
+    <p class="hero-kicker">Mathematics · Python · Machine Learning · Data Science · Technology · Research</p>
+    <h1 class="hero-name"><span class="sr-only">Aabia Khan</span><span aria-hidden="true">AABIA KHAN</span></h1>
+    <p class="hero-tagline">{{ site.tagline }}</p>
+    <a class="btn btn-primary btn-explore" id="explore-btn" href="#planets">Explore my universe</a>
+    <p class="hero-hint">Drag to explore · Hover to discover · Click to enter</p>
+  </div>
+
+  <nav class="dock" id="dock" aria-label="Planets">
+    <ol>
+      {% for p in planets %}
+      <li>
+        <a href="{{ p.url }}" data-planet="{{ p.key }}" data-num="{{ p.number }}" data-name="{{ p.name }}" data-label="{{ p.label }}" data-blurb="{{ p.blurb }}" data-accent="{{ p.accent }}">
+          <span class="dock-num">{{ p.number }}</span>
+          <span class="dock-name">{{ p.name }}</span>
+          <span class="dock-label">{{ p.label }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </nav>
+
+  <div class="hud">
+    <button class="btn btn-ghost btn-sm" type="button" id="toggle3d" aria-pressed="false">Simple view</button>
+  </div>
+
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-quick">
+      <div class="loader-logo">{{ logo(76) }}</div>
+      <p class="loader-text">Charting the universe…</p>
+    </div>
+    <div class="loader-intro" aria-hidden="true">
+      <img class="intro-art" id="intro-art" data-src="{{ url_for('static', filename='images/intro-logo.jpg') }}" alt="" width="1536" height="1024" decoding="async">
+      <ol class="intro-log" id="intro-log"></ol>
+      <button class="btn btn-ghost btn-sm intro-skip" id="intro-skip" type="button">Skip intro</button>
+    </div>
+    <div class="loader-bar" aria-hidden="true"><span id="loader-fill"></span></div>
+  </div>
+  <script>
+    /* Show the full intro only on the very first visit (or when the address ends in ?intro). */
+    (function () {
+      var l = document.getElementById('loader'), first = false;
+      try { first = !localStorage.getItem('au-intro-seen') || /[?&]intro(=|&|$)/.test(location.search); } catch (e) { first = false; }
+      if (!first || !window.WebGLRenderingContext) return;
+      try { if (localStorage.getItem('au-fx') === 'off') return; } catch (e) {}
+      l.classList.add('is-first');
+      l.querySelector('.loader-intro').removeAttribute('aria-hidden');
+      var img = document.getElementById('intro-art'); img.src = img.getAttribute('data-src');
+    })();
+  </script>
+</section>
+
+<section class="simple-universe" id="planets" aria-labelledby="simple-title">
+  <div class="container">
+    <h2 class="eyebrow" id="simple-title">Six planets</h2>
+    <ol class="planet-grid">
+      {% for p in planets %}
+      <li>
+        <a class="planet-link glass" href="{{ p.url }}">
+          <span class="pl-num">{{ p.number }}</span>
+          <span class="pl-name">{{ p.name }}</span>
+          <span class="pl-label">{{ p.label }}</span>
+          <span class="pl-blurb">{{ p.blurb }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  /* Failsafe: never leave a visitor staring at the loader if scripts fail to load. */
+  setTimeout(function () { var l = document.getElementById('loader'); if (l) l.classList.add('is-gone'); }, 12000);
+</script>
+{% endblock %}

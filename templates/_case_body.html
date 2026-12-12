@@ -1,0 +1,29 @@
+{# Case-study sections. Used by the full page (case.html) and the in-page overlay (?partial=1). #}
+{% set h = heading | default('h2') %}
+<div class="case-body">
+  {% for s in case.sections %}
+    {% if s.kind == 'repo' or s.body or s['items'] %}
+    <section class="case-section" aria-labelledby="cs-{{ loop.index }}">
+      <{{ h }} class="case-h" id="cs-{{ loop.index }}"><span class="case-h-num" aria-hidden="true">{{ '%02d' % loop.index }}</span>{{ s.title }}</{{ h }}>
+      {% if s.kind == 'text' %}
+        <p class="{% if s.body is pending %}pending{% endif %}">{{ s.body|pending_text }}</p>
+      {% elif s.kind == 'chips' %}
+        <ul class="chips chips-lg">{% for t in s['items'] %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% elif s.kind == 'list' %}
+        <ul class="case-list">
+          {% for item in s['items'] %}<li{% if item is pending %} class="pending"{% endif %}>{{ item|pending_text }}</li>{% endfor %}
+        </ul>
+      {% elif s.kind == 'repo' %}
+        {% if s.repo %}
+          <p><a class="btn btn-primary" href="{{ s.repo }}" target="_blank" rel="noopener">View on GitHub</a></p>
+        {% elif s.note %}
+          <p class="muted">{{ s.note }}</p>
+        {% else %}
+          <p class="muted">The repository link will be added here. Meanwhile, my other code is on GitHub.</p>
+          <p><a class="btn btn-ghost" href="{{ site.github }}" target="_blank" rel="noopener">GitHub profile</a></p>
+        {% endif %}
+      {% endif %}
+    </section>
+    {% endif %}
+  {% endfor %}
+</div>

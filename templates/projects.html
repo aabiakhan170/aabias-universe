@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_macros.html" import planet_hero, glyph %}
+{% block title %}Projects · Aabia Khan{% endblock %}
+{% block description %}Case studies of Python projects, machine learning experiments, simulations and mathematical work: neural network from scratch, regression, SVD, wheat yield prediction and an edge-cloud simulator.{% endblock %}
+
+{% block content %}
+{{ planet_hero(planet, "Projects", "The project laboratory. Each card opens a case study with the problem, method, what was built, the results I can stand behind and what is still to be written up.") }}
+
+{% set types = projects | map(attribute='type') | unique | list %}
+<section class="section container" aria-labelledby="lab-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">{{ projects|length }} case studies</p>
+    <h2 class="h2" id="lab-h">Pick an experiment</h2>
+    <div class="filter-bar" role="group" aria-label="Filter projects by type" id="filter-bar">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+      {% for t in types %}<button type="button" class="filter-btn" data-filter="{{ t }}" aria-pressed="false">{{ t }}</button>{% endfor %}
+    </div>
+  </header>
+
+  <ul class="project-grid" id="project-grid">
+    {% for p in projects %}
+    <li data-type="{{ p.type }}" data-reveal>
+      <a class="project-card glass tilt" href="{{ url_for('project_case', slug=p.slug) }}">
+        <span class="project-glyph" aria-hidden="true">{{ glyph(p.glyph) }}</span>
+        <span class="project-meta"><span class="project-num">{{ p.number }}</span><span class="project-type">{{ p.type }}</span></span>
+        <h3 class="h3">{{ p.title }}</h3>
+        <p>{{ p.summary }}</p>
+        <ul class="chips">{% for t in p.technologies[:4] %}<li>{{ t }}</li>{% endfor %}</ul>
+        <span class="project-foot"><span class="status{% if 'Concept' in p.status %} status--concept{% endif %}">{{ p.status }}</span><span class="link">Open case study →</span></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="muted filter-empty" id="filter-empty" hidden>No projects of that type yet.</p>
+</section>
+
+<section class="section container cta-band" data-reveal>
+  <h2 class="h2">Code and notebooks</h2>
+  <p class="muted">Repositories live on GitHub. Each case study links to its own repository as soon as it is public.</p>
+  <p><a class="btn btn-primary" href="{{ site.github }}" target="_blank" rel="noopener">Open GitHub profile</a></p>
+</section>
+{% endblock %}

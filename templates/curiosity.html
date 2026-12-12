@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Planet ∞ · The Curiosity Room · {{ site.name }}{% endblock %}
+{% block description %}A hidden seventh planet: a small playground for rose curves.{% endblock %}
+{% block body_class %}is-secret{% endblock %}
+
+{% block content %}
+<section class="planet-hero" data-planet="secret">
+  <div class="container planet-hero-grid">
+    <div class="planet-hero-text" data-reveal>
+      <p class="eyebrow">Planet ∞ · The Curiosity Room</p>
+      <h1 class="page-title">You found the seventh planet.</h1>
+      <p class="lede">It doesn't hold a section of the portfolio. It holds a question I like: what shapes hide inside a simple formula?</p>
+      <p class="euler" aria-label="e to the i pi plus one equals zero">e<sup>iπ</sup> + 1 = 0</p>
+    </div>
+    <div class="planet-hero-visual rose-visual">
+      <canvas id="rose-canvas" class="chart-canvas" width="440" height="440" role="img" aria-label="A rose curve drawn from the polar equation r = cos(kθ)"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="rose-h">
+  <div class="demo glass" data-reveal>
+    <header>
+      <p class="eyebrow">Polar coordinates</p>
+      <h2 class="h3" id="rose-h">Rose curves: r = cos(kθ)</h2>
+      <p>Set k as a fraction, n / d. Whole numbers give petals. Fractions weave the curve around itself several times before it closes.</p>
+    </header>
+    <div class="demo-body demo-stack">
+      <div class="demo-side">
+        <label for="rose-n">Numerator n: <output id="rose-n-out" for="rose-n">5</output></label>
+        <input type="range" id="rose-n" min="1" max="12" value="5">
+        <label for="rose-d">Denominator d: <output id="rose-d-out" for="rose-d">3</output></label>
+        <input type="range" id="rose-d" min="1" max="9" value="3">
+        <p class="readout" id="rose-readout" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <p class="cta-band"><a class="btn btn-primary" href="{{ url_for('home', explore=1) }}">Back to the universe</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% from "_macros.html" import planet_hero %}
+{% block title %}Research · Aabia Khan{% endblock %}
+{% block description %}Research interests, questions, methods and experiments: an edge-cloud offloading study run in simulation and a climate and wheat yield analysis for Punjab.{% endblock %}
+
+{% block content %}
+{{ planet_hero(planet, "The Observatory", "Research interests, the questions behind them and the experiments I've run so far. One study is complete in simulation, one is exploratory, and publications are listed only when they exist.") }}
+
+<section class="section container" aria-labelledby="interests-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Research interests</p>
+    <h2 class="h2" id="interests-h">Where my curiosity points</h2>
+  </header>
+  <ul class="interest-grid">
+    {% for i in research.interests %}
+    <li class="interest-card glass" data-reveal>
+      <span class="interest-num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
+      <h3 class="h4">{{ i.title }}</h3>
+      <p>{{ i.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section container" aria-labelledby="questions-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Research questions</p>
+    <h2 class="h2" id="questions-h">What I'm trying to find out</h2>
+  </header>
+  <ol class="question-list">
+    {% for q in research.questions %}
+    <li class="question glass" data-reveal>
+      <span class="q-num" aria-hidden="true">Q{{ loop.index }}</span>
+      <p class="q-text">{{ q.text }}</p>
+      <span class="status status--{{ q.status|lower|replace(' ', '-') }}">{{ q.status }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% set d = research.dashboard %}
+<section class="section container" aria-labelledby="dash-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Research dashboard</p>
+    <h2 class="h2" id="dash-h">{{ d.title }}</h2>
+  </header>
+  <div class="dashboard glass" data-reveal>
+    <div class="metric-row">
+      {% for m in d.metrics %}
+      <div class="metric">
+        <p class="metric-value" data-count="{{ m.count }}">{{ m.value }}</p>
+        <p class="metric-label">{{ m.label }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="bars">
+      {% for b in d.bars %}
+      <div class="bar-row" data-reveal>
+        <p class="bar-label">{{ b.label }}</p>
+        <div class="bar-track" role="img" aria-label="{{ b.label }}: {{ b.text }}{% if b.range %}, range {{ b.range[0] }}% to {{ b.range[1] }}%{% endif %}">
+          <span class="bar-fill" style="--w:{{ (b.value / d.scale_max * 100)|round(1) }}%"></span>
+          {% if b.range %}<span class="bar-range" style="--from:{{ (b.range[0] / d.scale_max * 100)|round(1) }}%;--to:{{ (b.range[1] / d.scale_max * 100)|round(1) }}%"></span>{% endif %}
+        </div>
+        <p class="bar-value">{{ b.text }}</p>
+      </div>
+      {% endfor %}
+      <div class="bar-axis" aria-hidden="true"><span></span><div class="bar-ticks"><span>0%</span><span>{{ (d.scale_max / 3)|round|int }}%</span><span>{{ (d.scale_max * 2 / 3)|round|int }}%</span><span>{{ d.scale_max }}%</span></div><span></span></div>
+    </div>
+    <p class="fine">{{ d.caption }}</p>
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="studies-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Case studies</p>
+    <h2 class="h2" id="studies-h">Open a study</h2>
+  </header>
+  <ul class="study-grid">
+    {% for s in research.studies %}
+    <li data-reveal>
+      <a class="study-card glass" href="{{ url_for('research_case', slug=s.slug) }}" data-case>
+        <span class="status">{{ s.status }}</span>
+        <h3 class="h3">{{ s.title }}</h3>
+        <p>{{ s.summary }}</p>
+        <ul class="chips">{% for t in s.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        <span class="link">Open case study →</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section container two-col" aria-label="Methods and publications">
+  <article class="glass card-pad" data-reveal>
+    <p class="eyebrow">Methodologies</p>
+    <ul class="plain-list">{% for m in research.methodologies %}<li>{{ m }}</li>{% endfor %}</ul>
+  </article>
+  <article class="glass card-pad" data-reveal>
+    <p class="eyebrow">Publications</p>
+    {% if research.publications %}
+    <ul class="plain-list">
+      {% for p in research.publications %}<li>{% if p.url %}<a class="link" href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% if p.venue %} · {{ p.venue }}{% endif %}{% if p.year %} · {{ p.year }}{% endif %}</li>{% endfor %}
+    </ul>
+    {% else %}
+    <p>{{ research.publications_note }}</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="section container" aria-labelledby="future-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Future directions</p>
+    <h2 class="h2" id="future-h">What comes next</h2>
+  </header>
+  <ol class="future-list">
+    {% for f in research.future %}<li class="glass" data-reveal>{{ f }}</li>{% endfor %}
+  </ol>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% from "_macros.html" import planet_hero %}
+{% block title %}Machine Learning & Python · Aabia Khan{% endblock %}
+{% block description %}A skills constellation covering Python, machine learning, data analysis, statistical modelling, algorithms and visualization, each linked to real project evidence.{% endblock %}
+
+{% block content %}
+{{ planet_hero(planet, "Machine Learning & Python", "Every node is a skill with evidence behind it. Select one to see what I've done with it. No made-up proficiency scores: just the work.") }}
+
+<section class="section container" aria-labelledby="const-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Skills constellation</p>
+    <h2 class="h2" id="const-h">Select a star</h2>
+    <ul class="legend" aria-label="Legend">
+      {% for g in skills.groups %}<li><span class="swatch swatch--{{ g.id }}"></span>{{ g.label }}</li>{% endfor %}
+    </ul>
+  </header>
+
+  <div class="constellation-wrap">
+    <div class="constellation glass" id="constellation" data-reveal>
+      <svg class="constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {% for pair in skills.edges %}
+        {% set a = skill_index[pair[0]] %}{% set b = skill_index[pair[1]] %}
+        <line x1="{{ a.x }}" y1="{{ a.y }}" x2="{{ b.x }}" y2="{{ b.y }}" data-a="{{ a.id }}" data-b="{{ b.id }}" vector-effect="non-scaling-stroke"/>
+        {% endfor %}
+      </svg>
+      {% for n in skills.nodes %}
+      <button type="button" class="skill-node skill-node--{{ n.group }}" style="left:{{ n.x }}%;top:{{ n.y }}%" data-skill="{{ n.id }}" aria-pressed="false" aria-controls="skill-panel">
+        <span class="dot" aria-hidden="true"></span><span class="label">{{ n.name }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <aside class="skill-panel glass" id="skill-panel" role="region" aria-label="Skill details" tabindex="-1" hidden>
+      <button class="panel-close" type="button" id="skill-close" aria-label="Close skill details">×</button>
+      <div id="skill-panel-body"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="nn-h">
+  <section class="demo glass" id="demo-nn" data-reveal>
+    <header>
+      <p class="eyebrow">Live demo</p>
+      <h2 class="h3" id="nn-h">Watch a neural network learn</h2>
+      <p>A small network (2 inputs, two layers of 12 units, 1 output) written from scratch in JavaScript, trained with backpropagation right here in your browser. Pick a dataset, press Train, and watch the boundary bend around the points. Click the canvas to add your own.</p>
+    </header>
+    <div class="demo-body demo-stack">
+      <canvas id="nn-canvas" class="chart-canvas interactive" width="480" height="480" role="img" aria-label="Decision boundary of a neural network drawn over two classes of points"></canvas>
+      <div class="demo-side">
+        <div class="controls-row">
+          <label for="nn-data">Dataset</label>
+          <select id="nn-data">
+            <option value="spiral">Two spirals (hard)</option>
+            <option value="moons">Two moons</option>
+            <option value="circles">Rings</option>
+            <option value="xor">XOR corners</option>
+          </select>
+        </div>
+        <fieldset class="nn-class"><legend>Click to add</legend>
+          <label><input type="radio" name="nn-class" value="1" checked> Green point</label>
+          <label><input type="radio" name="nn-class" value="0"> Orange point</label>
+        </fieldset>
+        <div class="readout" id="nn-readout" aria-live="off"></div>
+        <div class="demo-actions">
+          <button class="btn btn-primary btn-sm" type="button" id="nn-run" aria-pressed="false">Train</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="nn-reset">New weights</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="nn-clear">Clear points</button>
+        </div>
+        <p class="fine">Backprop is checked against finite differences in the test suite. Try the spirals: they need a few seconds.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="section container" aria-labelledby="all-skills-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">All skills</p>
+    <h2 class="h2" id="all-skills-h">The evidence, in plain text</h2>
+  </header>
+  <ul class="skill-cards">
+    {% for n in skills.nodes %}
+    <li class="skill-card glass skill-card--{{ n.group }}" id="card-{{ n.id }}" data-reveal>
+      <div class="skill-card-inner">
+        <h3 class="h4">{{ n.name }}</h3>
+        <p>{{ n.summary }}</p>
+        <ul class="evidence">
+          {% for e in n.evidence %}<li{% if e is pending %} class="pending"{% endif %}>{{ e|pending_text }}</li>{% endfor %}
+        </ul>
+        {% if n.projects %}
+        <p class="mini-label">Seen in</p>
+        <ul class="chips">
+          {% for slug in n.projects %}<li><a href="{{ url_for('project_case', slug=slug) }}">{{ project_titles[slug] }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "_macros.html" import planet_hero %}
+{% block title %}Contact · Aabia Khan{% endblock %}
+{% block description %}Get in touch with Aabia Khan about research collaboration, data and machine learning projects, or academic opportunities.{% endblock %}
+
+{% block content %}
+{{ planet_hero(planet, "The Signal", "A communication station. Send a message, ask about a project, or propose something we could build together. I read everything that arrives.") }}
+
+<section class="section container" aria-labelledby="reach-h">
+  <div class="contact-grid">
+    <div class="contact-side">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Channels</p>
+        <h2 class="h2" id="reach-h">Where to find me</h2>
+      </header>
+      <ul class="channel-list">
+        <li class="glass" data-reveal>
+          <span class="mini-label">Email</span>
+          <a class="channel-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </li>
+        <li class="glass" data-reveal>
+          <span class="mini-label">LinkedIn</span>
+          <a class="channel-link" href="{{ site.linkedin }}" target="_blank" rel="noopener">linkedin.com/in/aabia-khan-7296ba393</a>
+        </li>
+        <li class="glass" data-reveal>
+          <span class="mini-label">GitHub</span>
+          <a class="channel-link" href="{{ site.github }}" target="_blank" rel="noopener">github.com/aabiakhan170</a>
+        </li>
+      </ul>
+
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Collaboration</p>
+        <h2 class="h3">What I'd love to talk about</h2>
+      </header>
+      <ul class="open-list">
+        <li data-reveal><strong>Research collaboration</strong><span>Numerical methods, optimization, machine learning and edge-cloud systems.</span></li>
+        <li data-reveal><strong>Data and machine learning projects</strong><span>Analysis, modelling and prototypes in Python.</span></li>
+        <li data-reveal><strong>Academic conversations</strong><span>Supervisors, labs and programmes working in these areas.</span></li>
+      </ul>
+    </div>
+
+    <div class="contact-main" id="form">
+      <form id="contact-form" class="contact-form glass card-pad" method="post" action="{{ url_for('contact_post') }}" novalidate data-reveal>
+        <h2 class="h3">Send a message</h2>
+
+        {% if status == 'sent' %}
+        <p class="form-banner form-banner--ok" role="status">Thank you. Your message has been sent. I'll reply by email.</p>
+        {% elif status == 'error' %}
+        <p class="form-banner form-banner--err" role="alert">That didn't go through. Please check the fields, or email me directly.</p>
+        {% endif %}
+
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="err-name">
+          <p class="field-error" id="err-name" role="alert"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email address</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="err-email">
+          <p class="field-error" id="err-email" role="alert"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-reason">Topic</label>
+            <select id="f-reason" name="reason">
+              <option value="general">General message</option>
+              <option value="collaboration">Collaboration</option>
+              <option value="research">Research</option>
+              <option value="opportunity">Academic or work opportunity</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-subject">Subject <span class="optional">(optional)</span></label>
+            <input id="f-subject" name="subject" type="text" maxlength="120" aria-describedby="err-subject">
+            <p class="field-error" id="err-subject" role="alert"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="6" required minlength="10" maxlength="4000" aria-describedby="err-message"></textarea>
+          <p class="field-error" id="err-message" role="alert"></p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Leave this field empty</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="contact-submit">Send message</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

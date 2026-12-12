@@ -1,0 +1,73 @@
+{# Shared building blocks: logo, project glyphs, planet hero. #}
+
+{% macro logo(size=36) %}
+<svg class="logo" width="{{ size }}" height="{{ size }}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <g class="logo-letters" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18.2 13.2 L21.2 13.2 L33 51 L27.6 51 Z" stroke="none"/>
+    <path d="M18 14 L6.8 51" fill="none" stroke-width="1.5"/>
+    <path d="M3.5 51 H10.5 M25 51 H34" fill="none" stroke-width="1.6"/>
+    <path d="M34.6 14 H38.9 V51 H34.6 Z" stroke="none"/>
+    <path d="M31.8 14 H41.6 M31.8 51 H41.6" fill="none" stroke-width="1.6"/>
+    <path d="M38.5 36 L55.5 14.5" fill="none" stroke-width="1.5"/>
+    <path d="M52 14 H59" fill="none" stroke-width="1.6"/>
+    <path d="M40.8 30.2 L44.8 28.2 L57 51 H52 Z" stroke="none"/>
+    <path d="M49.5 51 H60.5" fill="none" stroke-width="1.6"/>
+  </g>
+  <ellipse class="logo-orbit" cx="32" cy="36" rx="29.5" ry="8.4" transform="rotate(-18 32 36)" fill="none" stroke-width="1.5"/>
+  <circle class="logo-planet" cx="59.6" cy="27" r="3.2"/>
+  <path class="logo-star" d="M46 4.5 L47.1 7.9 L50.5 9 L47.1 10.1 L46 13.5 L44.9 10.1 L41.5 9 L44.9 7.9 Z"/>
+</svg>
+{% endmacro %}
+
+{% macro glyph(name) %}
+<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+{% if name == 'orbit' %}
+  <circle cx="32" cy="32" r="5"/>
+  <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-24 32 32)"/>
+  <ellipse cx="32" cy="32" rx="16" ry="26" transform="rotate(30 32 32)" opacity=".5"/>
+  <circle cx="53" cy="22" r="2.4" fill="currentColor"/>
+{% elif name == 'network' %}
+  <circle cx="12" cy="20" r="3"/><circle cx="12" cy="44" r="3"/>
+  <circle cx="32" cy="12" r="3"/><circle cx="32" cy="32" r="3"/><circle cx="32" cy="52" r="3"/>
+  <circle cx="52" cy="32" r="3"/>
+  <path d="M15 20 29 12M15 20 29 32M15 20 29 52M15 44 29 12M15 44 29 32M15 44 29 52M35 12 49 32M35 32 49 32M35 52 49 32" opacity=".6"/>
+{% elif name == 'regression' %}
+  <path d="M10 8v46h46"/>
+  <circle cx="20" cy="42" r="2.2"/><circle cx="26" cy="34" r="2.2"/><circle cx="33" cy="38" r="2.2"/>
+  <circle cx="40" cy="26" r="2.2"/><circle cx="47" cy="22" r="2.2"/><circle cx="52" cy="14" r="2.2"/>
+  <path d="M14 46 56 12" opacity=".7"/>
+{% elif name == 'matrix' %}
+  <rect x="10" y="10" width="44" height="44" rx="2"/>
+  <path d="M10 21h44M10 32h44M10 43h44M21 10v44M32 10v44M43 10v44" opacity=".35"/>
+  <rect x="10" y="10" width="11" height="11" fill="currentColor" opacity=".8"/>
+  <rect x="21" y="21" width="11" height="11" fill="currentColor" opacity=".55"/>
+  <rect x="32" y="32" width="11" height="11" fill="currentColor" opacity=".3"/>
+{% elif name == 'field' %}
+  <path d="M32 58V14"/>
+  <path d="M32 22c-7-1-10-5-10-10 7 1 10 5 10 10zM32 22c7-1 10-5 10-10-7 1-10 5-10 10z"/>
+  <path d="M32 34c-7-1-10-5-10-10 7 1 10 5 10 10zM32 34c7-1 10-5 10-10-7 1-10 5-10 10z"/>
+  <path d="M32 46c-7-1-10-5-10-10 7 1 10 5 10 10zM32 46c7-1 10-5 10-10-7 1-10 5-10 10z"/>
+{% else %}
+  <path d="M32 8 50 15v16c0 12-8 20-18 25C22 51 14 43 14 31V15z"/>
+  <circle cx="32" cy="30" r="7" opacity=".6"/>
+  <path d="M32 23v-4M32 41v4" opacity=".6"/>
+{% endif %}
+</svg>
+{% endmacro %}
+
+{% macro planet_hero(planet, title, lede) %}
+<section class="planet-hero" data-planet="{{ planet.key }}">
+  <div class="container planet-hero-grid">
+    <div class="planet-hero-text" data-reveal>
+      <p class="eyebrow">Planet {{ planet.number }} · {{ planet.name }}</p>
+      <h1 class="page-title">{{ title }}</h1>
+      <p class="lede">{{ lede }}</p>
+      {% if caller %}{{ caller() }}{% endif %}
+    </div>
+    <div class="planet-hero-visual" aria-hidden="true">
+      <canvas class="planet-canvas" data-planet-canvas="{{ planet.key }}"></canvas>
+      <div class="planet-fallback planet-fallback--{{ planet.key }}"></div>
+    </div>
+  </div>
+</section>
+{% endmacro %}

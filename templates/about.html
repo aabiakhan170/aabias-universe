@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% from "_macros.html" import planet_hero %}
+{% block title %}About · Aabia Khan{% endblock %}
+{% block description %}Aabia Khan is a BS Mathematics student at Quaid-i-Azam University, Islamabad, working on machine learning, numerical methods and statistical inference.{% endblock %}
+
+{% block content %}
+{% call planet_hero(planet, "About me", about.headline) %}
+  <p class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('download_cv') }}">Download CV</a>
+    <a class="btn btn-ghost" href="{{ url_for('contact') }}">Get in touch</a>
+  </p>
+{% endcall %}
+
+<section class="section container" aria-labelledby="intro-h">
+  <div class="about-grid">
+    <div class="glass card-pad" data-reveal>
+      <h2 class="h3" id="intro-h">Introduction</h2>
+      {% for para in about.intro %}<p>{{ para }}</p>{% endfor %}
+      <dl class="facts">
+        {% for f in about.facts %}
+        <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+    <div class="glass card-pad statement" data-reveal>
+      <p class="eyebrow">Personal statement</p>
+      {% for para in about.statement %}<p>{{ para }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="edu-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Education</p>
+    <h2 class="h2" id="edu-h">{{ about.education.institution }}</h2>
+    <p class="muted">{{ about.education.degree }} · Expected graduation {{ about.education.expected }} · {{ about.education.location }}</p>
+    <p class="muted">{{ about.education.note }}</p>
+  </header>
+  <div class="coursework-grid">
+    {% for g in about.coursework %}
+    <article class="glass card-pad" data-reveal>
+      <h3 class="h4">{{ g.group }}</h3>
+      <ul class="plain-list">
+        {% for item in g['items'] %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section container" aria-labelledby="interests-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Academic interests</p>
+    <h2 class="h2" id="interests-h">What I keep coming back to</h2>
+  </header>
+  <ul class="chips chips-lg" data-reveal>
+    {% for i in about.interests %}<li>{{ i }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="section container" aria-labelledby="exp-h">
+  <header class="section-head" data-reveal>
+    <p class="eyebrow">Experience</p>
+    <h2 class="h2" id="exp-h">Beyond the notebook</h2>
+  </header>
+  <ol class="timeline">
+    {% for e in about.experience %}
+    <li class="timeline-item" data-reveal>
+      <div class="tl-head">
+        <h3 class="h4">{{ e.title }}</h3>
+        <p class="muted">{{ e.place }}{% if e.when %} · {{ e.when }}{% endif %}</p>
+      </div>
+      <ul class="plain-list">
+        {% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}
+      </ul>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="section container two-col" aria-label="Certification and languages">
+  <article class="glass card-pad" data-reveal>
+    <p class="eyebrow">Certifications and badges</p>
+    {% for c in about.certifications %}
+    <div class="cert">
+      {% if c.badge %}<img class="cert-badge" src="{{ url_for('static', filename=c.badge) }}" alt="{{ c.issuer }} {{ c.title }} badge" loading="lazy" width="88" height="88">{% endif %}
+      {% if c.image %}<img class="cert-img" src="{{ url_for('static', filename=c.image) }}" alt="{{ c.title }}, {{ c.issuer }}" loading="lazy" width="320" height="220">{% endif %}
+      <h3 class="h4">{{ c.title }}</h3>
+      <p class="muted">{{ c.issuer }}{% if c.year %} · {{ c.year }}{% endif %}</p>
+      {% if c.detail %}<p>{{ c.detail }}</p>{% endif %}
+      {% if c.link %}<p><a class="btn btn-ghost" href="{{ c.link }}" target="_blank" rel="noopener">Verify or view</a></p>{% endif %}
+    </div>
+    {% endfor %}
+  </article>
+  <article class="glass card-pad" data-reveal>
+    <p class="eyebrow">Languages</p>
+    <ul class="plain-list">
+      {% for l in about.languages %}<li><strong>{{ l.name }}</strong> · {{ l.level }}</li>{% endfor %}
+    </ul>
+  </article>
+</section>
+
+<section class="section container cta-band" data-reveal>
+  <h2 class="h2">Want the full details?</h2>
+  <p class="muted">My CV has coursework, projects and skills on a single page.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('download_cv') }}">Download CV</a></p>
+</section>
+{% endblock %}
